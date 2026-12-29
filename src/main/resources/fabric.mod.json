@@ -5,6 +5,9 @@
   "name": "Voice Chat Quick Setup",
   "description": "One key toggles manual activation at the lowest threshold with noise suppression off.",
   "environment": "client",
+  "authors": ["Scrongler"],
+  "license": "MIT",
+  "contact": {"sources": "https://github.com/Scrongler/voicechat-quick-setup"},
   "entrypoints": {
     "client": ["quickvoice.QuickVoiceSetup"]
   },
