@@ -1,0 +1,6 @@
+{
+  "key.category.voicechat_quick_setup.main": "Voice Chat Quick Setup",
+  "key.voicechat_quick_setup.apply": "Toggle voice settings",
+  "message.voicechat_quick_setup.on": "Quick setup ON: auto activation OFF, threshold -127 dB, noise suppression OFF",
+  "message.voicechat_quick_setup.off": "Quick setup OFF: auto activation ON, noise suppression ON"
+}

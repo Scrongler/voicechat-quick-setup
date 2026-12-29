@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "voicechat_quick_setup",
+  "version": "${version}",
+  "name": "Voice Chat Quick Setup",
+  "description": "One key toggles manual activation at the lowest threshold with noise suppression off.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["quickvoice.QuickVoiceSetup"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*",
+    "voicechat": ">=2.6.28 <2.7"
+  }
+}

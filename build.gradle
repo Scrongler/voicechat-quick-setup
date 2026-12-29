@@ -1,0 +1,40 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version '1.18.+'
+}
+
+base {
+	archivesName = "${rootProject.name}-${project.minecraft_version}"
+}
+
+repositories {
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup 'maven.modrinth' }
+	}
+	maven {
+		url = 'https://maven.maxhenkel.de/repository/public'
+		content { includeGroupByRegex 'de\\.maxhenkel.*' }
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	compileOnly "maven.modrinth:simple-voice-chat:fabric-${project.voicechat_version}"
+	// Bundled inside Simple Voice Chat at runtime, needed here for ConfigEntry.
+	compileOnly 'de.maxhenkel.configbuilder:configbuilder:2.1.0'
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') {
+		expand 'version': project.version
+	}
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
